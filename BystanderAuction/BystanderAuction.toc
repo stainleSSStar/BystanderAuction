@@ -1,0 +1,13 @@
+## Interface: 30300
+## Title: |cffc8c8c8Bystander|r|cffff3333Auction|r
+## Notes: Zwiezle okno aukcji: wczytuje wszystkie strony, laczy powtorki w jeden wiersz, ceny za sztuke i za stack, dodatkowe filtry.
+## Version: 1.0.0
+## SavedVariables: BystanderAuctionDB
+
+Core.lua
+Scan.lua
+Widgets.lua
+List.lua
+Browse.lua
+Sell.lua
+UI.lua
