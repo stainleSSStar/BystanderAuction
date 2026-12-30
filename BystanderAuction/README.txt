@@ -1,4 +1,4 @@
-BystanderAuction 1.0.0 - WoW 3.3.5a
+BystanderAuction 1.1.0 - WoW 3.3.5a
 
 INSTALACJA
 Skopiuj folder BystanderAuction do <WoW>\Interface\AddOns\ i uruchom gre od nowa.

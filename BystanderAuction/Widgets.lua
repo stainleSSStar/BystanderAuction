@@ -7,12 +7,7 @@ local FONT = "Fonts\\ARIALN.TTF"
 local floor, max = math.floor, math.max
 ns.FLAT, ns.FONT, ns.MEDIA = FLAT, FONT, MEDIA
 
-function ns.Skin(f, a)
-    f:SetBackdrop({ bgFile = FLAT, edgeFile = FLAT, edgeSize = 1,
-        insets = { left = 1, right = 1, top = 1, bottom = 1 } })
-    f:SetBackdropColor(0, 0, 0, a)
-    f:SetBackdropBorderColor(0.22, 0.22, 0.24, 1)
-end
+function ns.Skin(f, a) ns.Metal.Skin(f, a) end
 
 function ns.Text(parent, size, justify)
     local t = parent:CreateFontString(nil, "OVERLAY")
@@ -43,8 +38,8 @@ function ns.Button(parent, width, label, func, tip)
     b.on = true
     -- lit: wybrana zakladka albo przycisk, na ktory warto spojrzec
     function b:Paint(hover)
-        if self.lit then self:SetBackdropColor(0.42, 0.08, 0.08, 1) else self:SetBackdropColor(0.12, 0.12, 0.13, 1) end
-        if hover and self.on then self:SetBackdropBorderColor(1, 0.3, 0.3, 1) else self:SetBackdropBorderColor(0.22, 0.22, 0.24, 1) end
+        if self.lit then self:SetBackdropColor(0.70, 0.07, 0.05, 1) else self:SetBackdropColor(0.33, 0.31, 0.32, 1) end
+        if hover and self.on then self:SetBackdropBorderColor(1, 0.24, 0.16, 1) else self:SetBackdropBorderColor(0.055, 0.045, 0.05, 1) end
         if self.on then self.label:SetTextColor(1, 1, 1) else self.label:SetTextColor(0.45, 0.45, 0.48) end
     end
     function b:Set(text, on, lit)
@@ -91,7 +86,7 @@ function ns.Check(parent, width, label, func, tip)
     b.label:SetText(label)
     function b:SetValue(v)
         self.value = v and true or false
-        if self.value then self.box:SetTexture(1, 0.25, 0.25, 1) else self.box:SetTexture(0.28, 0.28, 0.3, 1) end
+        ns.Metal.Box(self.box, self.value)
         local c = self.value and 1 or 0.75
         self.label:SetTextColor(c, c, c)
     end
@@ -108,7 +103,8 @@ function ns.Edit(parent, width, hint, changed, enter)
     e:SetWidth(width)
     e:SetHeight(20)
     ns.Skin(e, 1)
-    e:SetBackdropColor(0.06, 0.06, 0.07, 1)
+    e:SetBackdropColor(0.13, 0.12, 0.125, 1)
+    e:SetBackdropBorderColor(0.27, 0.23, 0.24, 1)
     e:SetFont(FONT, 12)
     e:SetTextInsets(5, 4, 0, 0)
     e:SetAutoFocus(false)
@@ -133,8 +129,8 @@ function ns.Edit(parent, width, hint, changed, enter)
         self.last = tostring(v)
         self:SetText(v)
     end
-    e:SetScript("OnEditFocusGained", function(self) self.focus = true self:HighlightText() self:SetBackdropBorderColor(1, 0.3, 0.3, 1) showHint(self) end)
-    e:SetScript("OnEditFocusLost", function(self) self.focus = nil self:HighlightText(0, 0) self:SetBackdropBorderColor(0.22, 0.22, 0.24, 1) showHint(self) end)
+    e:SetScript("OnEditFocusGained", function(self) self.focus = true self:HighlightText() self:SetBackdropBorderColor(1, 0.24, 0.16, 1) showHint(self) end)
+    e:SetScript("OnEditFocusLost", function(self) self.focus = nil self:HighlightText(0, 0) self:SetBackdropBorderColor(0.27, 0.23, 0.24, 1) showHint(self) end)
     e:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     e:SetScript("OnEnterPressed", function(self) self:ClearFocus() if enter then enter(self) end end)
     e:SetScript("OnTabPressed", function(self) if self.nextBox and self.nextBox:IsVisible() then self.nextBox:SetFocus() end end)
@@ -216,7 +212,7 @@ local function drawMenu(list)
             b.box:Hide()
         else
             b.box:Show()
-            if item.checked then b.box:SetTexture(1, 0.25, 0.25, 1) else b.box:SetTexture(0.28, 0.28, 0.3, 1) end
+            ns.Metal.Box(b.box, item.checked)
         end
         b:Show()
         width = max(width, b.label:GetStringWidth())

@@ -16,7 +16,7 @@ ns.defaults = {
 }
 
 function ns.Print(msg)
-    DEFAULT_CHAT_FRAME:AddMessage("|cffff3333BystanderAuction:|r " .. msg)
+    DEFAULT_CHAT_FRAME:AddMessage("|cffff2a2aBystander|r|cffffb02eAuction|r: " .. msg)
 end
 
 -- short: od 100g bez miedziakow, zeby kolumny byly waskie; dokladna cena jest w opisie i przy zakupie

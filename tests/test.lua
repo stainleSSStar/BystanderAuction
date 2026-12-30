@@ -134,7 +134,7 @@ find("ore") step(1) CVARS.auctionDisplayOnCharacter = "1" click(list.rows[1]) eq
 list.rows[1].scripts.OnEnter(list.rows[1]) assert(plain(table.concat(TIP, "\n")):find("Wykup za sztuke: 7s"))
 
 --== opcje
-open() for i = 1, 6 do click(({ ns.win:GetChildren() })[2]) if not ns.menu.shown then click(({ ns.win:GetChildren() })[2]) end click(ns.menu.items[i]) step(0.1) end
+open() for i = 1, 6 do click(({ ns.win:GetChildren() })[3]) if not ns.menu.shown then click(({ ns.win:GetChildren() })[3]) end click(ns.menu.items[i]) step(0.1) end
 eq(ns.db.rowH, 20) eq(math.floor(ns.db.scale * 100 + 0.5), 110) eq(ns.db.pages, 100) eq(ns.db.side, false) eq(ns.db.market, false) eq(CVARS.auctionDisplayOnCharacter, "1")
 
 --== sprzedaz: podpowiedz ceny, przeliczanie, wystawianie
