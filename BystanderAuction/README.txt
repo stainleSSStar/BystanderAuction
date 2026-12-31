@@ -43,7 +43,6 @@ KOMENDY
 /bauc okno     przelacza miedzy tym oknem a oknem gry
 /bauc reset    domyslne polozenie, rozmiar i wysokosc wierszy
 Pozostale opcje: zebatka w oknie.
-
 MOTYWY OKIEN
-W opcjach dodatku pozycja "Motyw" przechodzi miedzy klasyczna oprawa a piecioma neonowymi:
-Cyjan, Roz, Limonka, Fiolet, Bursztyn. Wybor zapisuje sie w ustawieniach.
+W opcjach dodatku pozycja "Motyw" przechodzi miedzy 46 motywami: klasyczna stal z czerwienia,
+25 neonowych i 20 cyberowych. Wybor zapisuje sie w ustawieniach.
