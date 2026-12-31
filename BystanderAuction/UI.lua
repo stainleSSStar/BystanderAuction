@@ -78,6 +78,7 @@ local function options()
         { text = "Sprawdzaj ceny innych przy wystawianiu", checked = db.market, keep = true, func = function() db.market = not db.market end },
         { text = "Pokazuj wybrany przedmiot na postaci", checked = dress and true or false, keep = true,
             func = function() SetCVar("auctionDisplayOnCharacter", dress and "0" or "1") end },
+        { text = "Motyw: " .. ns.Metal.ThemeName(), keep = true, func = function() ns.Metal.NextTheme(db) end },
         { text = "Domyslne polozenie i rozmiar", func = ns.ResetWindow },
         { text = "Otworz teraz okno gry", func = ns.OpenBlizzard },
     }

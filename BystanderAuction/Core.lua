@@ -6,6 +6,7 @@ local GetTime, pairs, floor = GetTime, pairs, math.floor
 
 ns.defaults = {
     on = true,              -- nasze okno zamiast okna gry
+    theme = "classic",      -- classic albo jeden z neonowych motywow
     scale = 1, width = 980, height = 540, rowH = 18,
     side = true,            -- panel kategorii i filtrow
     mode = "items",         -- items: wiersz na przedmiot, offers: na identyczna oferte, all: na aukcje
@@ -16,7 +17,7 @@ ns.defaults = {
 }
 
 function ns.Print(msg)
-    DEFAULT_CHAT_FRAME:AddMessage("|cffff2a2aBystander|r|cffffb02eAuction|r: " .. msg)
+    DEFAULT_CHAT_FRAME:AddMessage("|cff" .. ns.Metal.Hex() .. "Bystander|r|cff" .. ns.Metal.Hex(true) .. "Auction|r: " .. msg)
 end
 
 -- short: od 100g bez miedziakow, zeby kolumny byly waskie; dokladna cena jest w opisie i przy zakupie
@@ -91,6 +92,7 @@ function events.ADDON_LOADED(name)
     -- szerokosci, ukrycie i sortowanie kolumn osobno dla kazdej listy; ostatnie ceny wedlug nazwy
     for _, k in ipairs({ "cols", "hide", "sort", "prices" }) do db[k] = db[k] or {} end
     ns.db = db
+    ns.Metal.UseTheme(db)
     ns.InitUI()
     ns.Takeover()
 end
