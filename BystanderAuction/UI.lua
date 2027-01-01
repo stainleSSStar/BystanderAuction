@@ -152,7 +152,11 @@ function ns.InitUI()
     ns.Metal.Head(head, win)
     local title = ns.Text(win, 13)
     title:SetPoint("TOPLEFT", 7, -5)
-    title:SetText("|cffff2a2aBystander|r|cffffb02eAuction|r")
+    local function titleTheme()
+        title:SetText("|cff" .. ns.Metal.Hex() .. "Bystander|r|cff" .. ns.Metal.Hex(true) .. "Auction|r")
+    end
+    titleTheme()
+    ns.Metal.OnTheme(titleTheme)
     ns.IconButton(win, "close", "Zamknij", -5, function() win:Hide() end)
     ns.IconButton(win, "options", "Opcje", -23, function(self) ns.Menu(self, options) end)
 

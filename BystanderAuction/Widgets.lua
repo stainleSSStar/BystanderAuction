@@ -38,8 +38,8 @@ function ns.Button(parent, width, label, func, tip)
     b.on = true
     -- lit: wybrana zakladka albo przycisk, na ktory warto spojrzec
     function b:Paint(hover)
-        if self.lit then self:SetBackdropColor(0.70, 0.07, 0.05, 1) else self:SetBackdropColor(0.33, 0.31, 0.32, 1) end
-        if hover and self.on then self:SetBackdropBorderColor(1, 0.24, 0.16, 1) else self:SetBackdropBorderColor(0.055, 0.045, 0.05, 1) end
+        if self.lit then self:SetBackdropColor(ns.Metal.LIT[1], ns.Metal.LIT[2], ns.Metal.LIT[3], 1) else self:SetBackdropColor(ns.Metal.FACE[1], ns.Metal.FACE[2], ns.Metal.FACE[3], 1) end
+        if hover and self.on then self:SetBackdropBorderColor(ns.Metal.HOVER[1], ns.Metal.HOVER[2], ns.Metal.HOVER[3], 1) else self:SetBackdropBorderColor(ns.Metal.LINE[1], ns.Metal.LINE[2], ns.Metal.LINE[3], 1) end
         if self.on then self.label:SetTextColor(1, 1, 1) else self.label:SetTextColor(0.45, 0.45, 0.48) end
     end
     function b:Set(text, on, lit)
@@ -54,6 +54,7 @@ function ns.Button(parent, width, label, func, tip)
     b:SetScript("OnLeave", function(self) self:Paint() hideTip() end)
     b:SetScript("OnClick", func)
     b:Paint()
+    ns.Metal.OnTheme(function() b:Paint() end)
     return b
 end
 
@@ -103,8 +104,8 @@ function ns.Edit(parent, width, hint, changed, enter)
     e:SetWidth(width)
     e:SetHeight(20)
     ns.Skin(e, 1)
-    e:SetBackdropColor(0.13, 0.12, 0.125, 1)
-    e:SetBackdropBorderColor(0.27, 0.23, 0.24, 1)
+    e:SetBackdropColor(ns.Metal.WELL[1], ns.Metal.WELL[2], ns.Metal.WELL[3], 1)
+    e:SetBackdropBorderColor(ns.Metal.LINE[1], ns.Metal.LINE[2], ns.Metal.LINE[3], 1)
     e:SetFont(FONT, 12)
     e:SetTextInsets(5, 4, 0, 0)
     e:SetAutoFocus(false)
@@ -129,11 +130,16 @@ function ns.Edit(parent, width, hint, changed, enter)
         self.last = tostring(v)
         self:SetText(v)
     end
-    e:SetScript("OnEditFocusGained", function(self) self.focus = true self:HighlightText() self:SetBackdropBorderColor(1, 0.24, 0.16, 1) showHint(self) end)
-    e:SetScript("OnEditFocusLost", function(self) self.focus = nil self:HighlightText(0, 0) self:SetBackdropBorderColor(0.27, 0.23, 0.24, 1) showHint(self) end)
+    e:SetScript("OnEditFocusGained", function(self) self.focus = true self:HighlightText() self:SetBackdropBorderColor(ns.Metal.HOVER[1], ns.Metal.HOVER[2], ns.Metal.HOVER[3], 1) showHint(self) end)
+    e:SetScript("OnEditFocusLost", function(self) self.focus = nil self:HighlightText(0, 0) self:SetBackdropBorderColor(ns.Metal.LINE[1], ns.Metal.LINE[2], ns.Metal.LINE[3], 1) showHint(self) end)
     e:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     e:SetScript("OnEnterPressed", function(self) self:ClearFocus() if enter then enter(self) end end)
     e:SetScript("OnTabPressed", function(self) if self.nextBox and self.nextBox:IsVisible() then self.nextBox:SetFocus() end end)
+    ns.Metal.OnTheme(function()
+        e:SetBackdropColor(ns.Metal.WELL[1], ns.Metal.WELL[2], ns.Metal.WELL[3], 1)
+        local color = e.focus and ns.Metal.HOVER or ns.Metal.LINE
+        e:SetBackdropBorderColor(color[1], color[2], color[3], 1)
+    end)
     return e
 end
 
